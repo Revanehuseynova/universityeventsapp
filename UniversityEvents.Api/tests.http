@@ -1,0 +1,38 @@
+### Port Properties/launchSettings.json faylında təyin olunub (5000)
+@host = http://localhost:5000
+
+### Test 1: Düzgün tədbir əlavə etmək  -> 201 Created
+POST {{host}}/api/events
+Content-Type: application/json
+
+{ "name": "Karyera günü", "eventDate": "2027-03-15T10:00:00", "maxParticipants": 100 }
+
+### Test 2: Boş tədbir adı  -> 400
+POST {{host}}/api/events
+Content-Type: application/json
+
+{ "name": "", "eventDate": "2027-03-15T10:00:00", "maxParticipants": 100 }
+
+### Test 3: İştirakçı sayı -5  -> 400
+POST {{host}}/api/events
+Content-Type: application/json
+
+{ "name": "Seminar", "eventDate": "2027-03-15T10:00:00", "maxParticipants": -5 }
+
+### Test 4: Mövcud olmayan ID  -> 404
+GET {{host}}/api/events/999
+
+### Test 5: ID yerinə hərf  -> 400
+GET {{host}}/api/events/abc
+
+### Əlavə: keçmiş tarix  -> 400
+POST {{host}}/api/events
+Content-Type: application/json
+
+{ "name": "Köhnə tədbir", "eventDate": "2020-01-01T10:00:00", "maxParticipants": 10 }
+
+### Əlavə: bütün tədbirlər
+GET {{host}}/api/events
+
+### Debugging: qəsdən xətalı endpoint (tədbir yoxdursa DivideByZero) -> 500
+GET {{host}}/api/events/stats
